@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Admin</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #172554;
+            text-align: center;
+        }
+
+        .top-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .add-link, .dashboard-link {
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover, .add-link:hover, .dashboard-link:hover {
+            background: #1d4ed8;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        tr:nth-child(even) { background: #f8fafc; }
+
+        .edit-link {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .action-form {
+            margin: 0;
+        }
+
+        .delete-button {
+            background: #dc2626;
+        }
+
+        .delete-button:hover {
+            background: #b91c1c;
+        }
+
+        .dashboard-link {
+            display: inline-block;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .search-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Admin Details</h1>
+
+    <div class="top-links">
+        <a class="add-link" href="/admins/add">Add New Admin</a>
+    </div>
+
+    <form class="search-form" action="/admins/search" method="get">
+        <input type="text" name="name"
+               placeholder="Search Admin by Name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="table-wrapper">
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Edit</th>
+                <th>Change Status</th>
+                <th>Delete</th>
+            </tr>
+
+            <tr th:each="a : ${admins}">
+
+                <td th:text="${a.adminId}"></td>
+                <td th:text="${a.fullName}"></td>
+                <td th:text="${a.email}"></td>
+
+                <td th:text="${a.active ? 'ACTIVE' : 'INACTIVE'}"></td>
+
+                <td>
+                    <a class="edit-link"
+                       th:href="@{/admins/edit/{id}(id=${a.adminId})}">
+                        Edit
+                    </a>
+                </td>
+
+                <td>
+                    <form class="action-form"
+                          th:action="@{/admins/status/{id}(id=${a.adminId})}"
+                          method="post">
+                        <button type="submit">Change Status</button>
+                    </form>
+                </td>
+
+                <td>
+                    <form class="action-form"
+                          th:action="@{/admins/delete/{id}(id=${a.adminId})}"
+                          method="post"
+                          onsubmit="return confirm('Are you sure?')">
+                        <button class="delete-button" type="submit">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+
+            </tr>
+        </table>
+
+    </div>
+
+    <a class="dashboard-link" href="/hr/dashboard">
+        Back to Dashboard
+    </a>
+
+</div>
+</body>
+</html>

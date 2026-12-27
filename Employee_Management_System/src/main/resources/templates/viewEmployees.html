@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>View Employees</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        h1 { text-align: center; color: #172554; }
+        .table-box { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background: #1e40af;
+            color: white;
+            padding: 13px;
+        }
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        tr:nth-child(even) { background: #f8fafc; }
+        a {
+            display: inline-block;
+            padding: 9px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .add { background: #2563eb; color: white; }
+        .edit { background: #0d9488; color: white; }
+        .delete { background: #dc2626; color: white; }
+        .home { background: #475569; color: white; margin-top: 20px; }
+        .empty { text-align: center; color: #64748b; padding: 20px; }
+        .actions { white-space: nowrap; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Employee Details</h1>
+
+    <a href="/employees/add" class="add">Add New Employee</a>
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Salary</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="emp : ${employees}">
+                <td th:text="${emp.employeeId}"></td>
+                <td th:text="${emp.name}"></td>
+                <td th:text="${emp.email}"></td>
+                <td th:text="${emp.phone}"></td>
+                <td th:text="${emp.department}"></td>
+                <td th:text="${emp.designation}"></td>
+                <td th:text="${emp.salary}"></td>
+                <td th:text="${emp.status}"></td>
+                <td class="actions">
+                    <a th:href="@{/employees/edit/{id}(id=${emp.employeeId})}"
+                       class="edit">Edit</a>
+
+                    <a th:href="@{/employees/delete/{id}(id=${emp.employeeId})}"
+                       class="delete"
+                       onclick="return confirm('Are you sure you want to delete this employee?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(employees)}">
+                <td colspan="9" class="empty">No employees found.</td>
+            </tr>
+        </table>
+    </div>
+
+    <a href="/" class="home">Back to Home</a>
+</div>
+
+</body>
+</html>

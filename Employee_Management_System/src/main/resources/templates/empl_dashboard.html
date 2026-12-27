@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        header h2 {
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 15px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #172554;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            background: #1d4ed8;
+        }
+
+        .logout {
+            display: block;
+            width: fit-content;
+            margin: 35px auto;
+            background: #dc2626;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .logout:hover {
+            background: #b91c1c;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 450px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Employee Dashboard</h1>
+    <h2>Welcome Employee!</h2>
+</header>
+
+<div class="container">
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <a th:href="@{/employee/profile}">View Profile</a>
+        </div>
+
+        <div class="card">
+            <h3>My Salary</h3>
+            <a th:href="@{/employee/salary}">View Salary</a>
+        </div>
+
+        <div class="card">
+            <h3>My Attendance</h3>
+            <a th:href="@{/employee/attendance}">View Attendance</a>
+        </div>
+
+        <div class="card">
+            <h3>Apply Leave</h3>
+            <a th:href="@{/employee/applyLeave}">Apply Leave</a>
+        </div>
+
+        <div class="card">
+            <h3>Leave Status</h3>
+            <a th:href="@{/employee/leaves}">View Leave Status</a>
+        </div>
+
+    </div>
+
+    <a class="logout" th:href="@{/auth/logout}">Logout</a>
+
+</div>
+
+</body>
+</html>

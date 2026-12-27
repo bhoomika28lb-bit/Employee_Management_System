@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Leave</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 { color: #172554; }
+
+        input {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        tr:nth-child(even) { background: #f8fafc; }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Search Employee Leave</h1>
+
+    <form action="/leave/search" method="get">
+        <label>Enter Employee ID:</label>
+        <input type="number" name="employeeId" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${searched}">
+
+        <h2>Leave Details</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Leave ID</th>
+                    <th>Employee Name</th>
+                    <th>Leave Type</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Reason</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>HR Remarks</th>
+                </tr>
+
+                <tr th:each="leave : ${leaves}">
+                    <td th:text="${leave.leaveId}"></td>
+                    <td th:text="${leave.employee.name}"></td>
+                    <td th:text="${leave.leaveType}"></td>
+                    <td th:text="${leave.fromDate}"></td>
+                    <td th:text="${leave.toDate}"></td>
+                    <td th:text="${leave.reason}"></td>
+                    <td th:text="${leave.appliedDate}"></td>
+                    <td th:text="${leave.status}"></td>
+                    <td th:text="${leave.hrRemarks}"></td>
+                </tr>
+            </table>
+        </div>
+
+        <p th:if="${#lists.isEmpty(leaves)}">
+            No leave records found for this employee.
+        </p>
+
+    </div>
+
+    <a href="/leave/apply">Apply Leave</a>
+    <br>
+    <a href="/">Back to Home</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Salary Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #172554;
+        }
+
+        .table-box {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+            padding: 13px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #eff6ff;
+        }
+
+        td a {
+            display: inline-block;
+            background: #16a34a;
+            color: white;
+            padding: 9px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        td a:hover {
+            background: #15803d;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>My Salary Details</h2>
+
+    <div class="table-box">
+
+        <table>
+
+            <tr>
+                <th>Salary ID</th>
+                <th>Basic Salary</th>
+                <th>HRA</th>
+                <th>Allowances</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Payment Date</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Download</th>
+            </tr>
+
+            <tr th:each="salary : ${salaryList}">
+
+                <td th:text="${salary.salaryId}"></td>
+                <td th:text="${salary.basicSalary}"></td>
+                <td th:text="${salary.hra}"></td>
+                <td th:text="${salary.allowances}"></td>
+                <td th:text="${salary.deductions}"></td>
+                <td th:text="${salary.netSalary}"></td>
+                <td th:text="${salary.paymentDate}"></td>
+                <td th:text="${salary.month}"></td>
+                <td th:text="${salary.year}"></td>
+
+                <td>
+                    <a th:href="@{/employee/salary-slip/{id}(id=${salary.salaryId})}">
+                        Download PDF
+                    </a>
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <a class="btn" href="/employee/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Employee</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Add New Employee</h1>
+
+    <form action="/employees/save" method="post" th:object="${employee}">
+
+        <label>Name:</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Password:</label>
+        <input type="password" th:field="*{password}" required>
+
+        <label>Phone:</label>
+        <input type="text" th:field="*{phone}" required>
+
+        <label>Department:</label>
+        <select th:field="*{department}" required>
+            <option value="">Select Department</option>
+            <option th:each="dept : ${departments}"
+                    th:value="${dept.departmentName}"
+                    th:text="${dept.departmentName}">
+            </option>
+        </select>
+
+        <label>Designation:</label>
+        <input type="text" th:field="*{designation}" required>
+
+        <label>Salary:</label>
+        <input type="number" step="0.01" th:field="*{salary}" required>
+
+        <label>Employee Status:</label>
+        <select th:field="*{status}" required>
+            <option value="WORKING">Working</option>
+            <option value="NOT WORKING">Not Working</option>
+        </select>
+
+        <button type="submit">Save Employee</button>
+    </form>
+
+    <a class="back" href="/">Back to Home</a>
+</div>
+
+</body>
+</html>

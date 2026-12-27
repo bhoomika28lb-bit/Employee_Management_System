@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EMS - User Registration</title>
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf0f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.register-container {
+    background: white;
+    width: 400px;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+h2, h3 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 15px;
+}
+label {
+    display: block;
+    margin-top: 15px;
+}
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 22px;
+    background: #172554;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: #2563eb;
+}
+p {
+    text-align: center;
+    margin-top: 20px;
+}
+     </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>Employee Management System</h2>
+        <h3>Create User Account</h3>
+        <form th:action="@{/user/register}" method="post">
+            <label>Full Name</label>
+            <input type="text" name="fullName"
+                   placeholder="Enter full name" required>
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter email address" required>
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter password" required>
+            <label>Role</label>
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="ADMIN">Admin</option>
+                <option value="HR">HR</option>
+                <option value="EMPLOYEE">Employee</option>
+            </select>
+            <button type="submit">Register</button>
+        </form>
+        <p>
+            Already have an account?
+            <a th:href="@{/login}">Login</a>
+        </p>
+    </div>
+</body>
+</html>

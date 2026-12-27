@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>View Salary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        h1 { text-align: center; color: #172554; }
+        .table-box { overflow-x: auto; }
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background: #1e40af;
+            color: white;
+            padding: 13px;
+        }
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        tr:nth-child(even) { background: #f8fafc; }
+        a {
+            display: inline-block;
+            padding: 9px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 2px;
+        }
+        .add { background: #2563eb; color: white; }
+        .edit { background: #0d9488; color: white; }
+        .delete { background: #dc2626; color: white; }
+        .home { background: #475569; color: white; margin-top: 20px; }
+        .actions { white-space: nowrap; }
+        .empty { text-align: center; color: #64748b; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Employee Salary Details</h1>
+
+    <a href="/salary/add" class="add">Add New Salary</a>
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Salary ID</th>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Basic Salary</th>
+                <th>HRA</th>
+                <th>Allowances</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Payment Date</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="s : ${salaries}">
+                <td th:text="${s.salaryId}"></td>
+                <td th:text="${s.employee.employeeId}"></td>
+                <td th:text="${s.employee.name}"></td>
+                <td th:text="${s.basicSalary}"></td>
+                <td th:text="${s.hra}"></td>
+                <td th:text="${s.allowances}"></td>
+                <td th:text="${s.deductions}"></td>
+                <td th:text="${s.netSalary}"></td>
+                <td th:text="${s.paymentDate}"></td>
+                <td th:text="${s.month}"></td>
+                <td th:text="${s.year}"></td>
+
+                <td class="actions">
+                    <a th:href="@{/salary/edit/{id}(id=${s.salaryId})}"
+                       class="edit">Edit</a>
+
+                    <a th:href="@{/salary/delete/{id}(id=${s.salaryId})}"
+                       class="delete"
+                       onclick="return confirm('Delete this salary record?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(salaries)}">
+                <td colspan="12" class="empty">
+                    No salary records found.
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <a href="/" class="home">Back to Home</a>
+</div>
+
+</body>
+</html>

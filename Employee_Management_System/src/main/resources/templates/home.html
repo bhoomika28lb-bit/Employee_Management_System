@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        .card h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .card a:hover {
+            background: #172554;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Employee Management System</h1>
+
+    <p class="subtitle">
+        Welcome! Select your login option.
+    </p>
+
+    <div class="container">
+
+        <!-- Admin Login -->
+        <div class="card">
+            <h2>Admin Login</h2>
+            <p>Login to manage the entire system.</p>
+            <a href="/auth/login?role=ADMIN">Login as Admin</a>
+        </div>
+
+        <!-- HR Login -->
+        <div class="card">
+            <h2>HR Login</h2>
+            <p>Login to manage employees and leave requests.</p>
+            <a href="/auth/login?role=HR">Login as HR</a>
+        </div>
+
+        <!-- Employee Login -->
+        <div class="card">
+            <h2>Employee Login</h2>
+            <p>Login to view your profile, attendance and salary.</p>
+            <a href="/auth/login?role=EMPLOYEE">Login as Employee</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

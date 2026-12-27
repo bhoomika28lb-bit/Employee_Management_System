@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Attendance</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px 15px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 { color: #172554; }
+
+        input {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        tr:nth-child(even) { background: #f8fafc; }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Search Employee Attendance</h1>
+
+    <form action="/attendance/search" method="get">
+        <label>Enter Employee ID:</label>
+        <input type="number" name="employeeId" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${attendanceList != null}">
+
+        <h2>Attendance History</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Attendance ID</th>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                </tr>
+
+                <tr th:each="att : ${attendanceList}">
+                    <td th:text="${att.attendanceId}"></td>
+                    <td th:text="${att.employee.employeeId}"></td>
+                    <td th:text="${att.employee.name}"></td>
+                    <td th:text="${att.attendanceDate}"></td>
+                    <td th:text="${att.status}"></td>
+                    <td th:text="${att.remarks}"></td>
+                </tr>
+            </table>
+        </div>
+
+        <p th:if="${#lists.isEmpty(attendanceList)}">
+            No attendance records found for this employee.
+        </p>
+
+    </div>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

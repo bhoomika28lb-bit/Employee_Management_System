@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>HR Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #172554;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .card a:hover {
+            background: #1e40af;
+        }
+
+        .logout {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #dc2626;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .logout:hover {
+            background: #991b1b;
+        }
+
+        @media(max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>HR Dashboard</h1>
+
+    <h3>
+        Welcome, <span th:text="${userName}"></span>
+    </h3>
+
+</div>
+
+<div class="container">
+
+    <h2>HR Management</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Employee Management</h3>
+            <a href="/employees/view">View Employees</a>
+        </div>
+
+        <div class="card">
+            <h3>Department Management</h3>
+            <a href="/departments">Manage Departments</a>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Management</h3>
+            <a href="/attendance">Manage Attendance</a>
+        </div>
+
+        <div class="card">
+            <h3>Leave Management</h3>
+            <a href="/leave/view">Manage Leaves</a>
+        </div>
+
+        <div class="card">
+            <h3>Salary Management</h3>
+            <a href="/salary/view">Manage Salaries</a>
+        </div>
+
+        <div class="card">
+            <h3>HR Management</h3>
+            <a href="/hrs/view">View HR Details</a>
+        </div>
+
+        <div class="card">
+            <h3>Admin Management</h3>
+            <a href="/admins/view">View Admin Details</a>
+        </div>
+
+    </div>
+
+    <a class="logout" href="/auth/logout">Logout</a>
+
+</div>
+
+</body>
+</html>

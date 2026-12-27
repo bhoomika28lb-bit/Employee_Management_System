@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Leave Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+        }
+
+        .table-box {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+            padding: 13px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #eff6ff;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .logout:hover {
+            background: #991b1b;
+        }
+
+        .pending {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .approved {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: #dc2626;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Leave Details</h1>
+
+    <div class="table-box">
+
+        <table>
+
+            <tr>
+                <th>Leave ID</th>
+                <th>Leave Type</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Reason</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>HR Remarks</th>
+            </tr>
+
+            <tr th:each="leave : ${leaveList}">
+
+                <td th:text="${leave.leaveId}"></td>
+                <td th:text="${leave.leaveType}"></td>
+                <td th:text="${leave.fromDate}"></td>
+                <td th:text="${leave.toDate}"></td>
+                <td th:text="${leave.reason}"></td>
+                <td th:text="${leave.appliedDate}"></td>
+
+                <td>
+                    <span th:text="${leave.status}"
+                          th:class="${leave.status == 'APPROVED' ? 'approved' : (leave.status == 'REJECTED' ? 'rejected' : 'pending')}">
+                    </span>
+                </td>
+
+                <td th:text="${leave.hrRemarks}"></td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(leaveList)}">
+                <td colspan="8">No leave records found.</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <a class="btn" href="/employee/dashboard">
+        Back to Dashboard
+    </a>
+
+    <a class="btn logout" href="/auth/logout">
+        Logout
+    </a>
+
+</div>
+
+</body>
+</html>

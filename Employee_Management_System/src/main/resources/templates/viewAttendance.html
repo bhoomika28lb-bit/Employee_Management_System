@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>View Attendance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #1e40af;
+            color: white;
+            padding: 13px;
+            text-align: center;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tr:hover {
+            background-color: #eff6ff;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .mark-btn {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .home-btn {
+            background-color: #475569;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .approve-btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reject-btn {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Attendance Details</h1>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Attendance ID</th>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Department</th>
+                <th>Attendance Date</th>
+                <th>Status</th>
+                <th>HR Approval</th>
+                <th>Action</th>
+                <th>Remarks</th>
+            </tr>
+
+            <tr th:each="att : ${attendanceList}">
+
+                <td th:text="${att.attendanceId}"></td>
+
+                <td th:text="${att.employee.employeeId}"></td>
+
+                <td th:text="${att.employee.name}"></td>
+
+                <td th:text="${att.employee.department}"></td>
+
+                <td th:text="${att.attendanceDate}"></td>
+
+                <td th:text="${att.status}"></td>
+
+                <td th:text="${att.hrApproval}"></td>
+
+                <td>
+
+                    <div th:if="${att.hrApproval == 'PENDING'}">
+
+                        <form th:action="@{/attendance/approve/{id}(id=${att.attendanceId})}"
+                              method="post" style="display:inline;">
+
+                            <button type="submit" class="approve-btn">
+                                Approve
+                            </button>
+
+                        </form>
+
+                        <form th:action="@{/attendance/reject/{id}(id=${att.attendanceId})}"
+                              method="post" style="display:inline;">
+
+                            <button type="submit" class="reject-btn">
+                                Reject
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <span th:if="${att.hrApproval != 'PENDING'}">
+                        Completed
+                    </span>
+
+                </td>
+
+                <td th:text="${att.remarks}"></td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(attendanceList)}">
+
+                <td colspan="9" class="no-data">
+                    No attendance records found.
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="actions">
+
+        <a href="/attendance/mark" class="btn mark-btn">
+            Mark New Attendance
+        </a>
+
+        <a href="/hr/dashboard">Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

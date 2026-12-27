@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Attendance</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #172554;
+            text-align: center;
+        }
+
+        h3 {
+            color: #475569;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+            padding: 14px;
+        }
+
+        td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #eff6ff;
+        }
+
+        .no-data {
+            color: #64748b;
+            padding: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .logout:hover {
+            background: #991b1b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Attendance Details</h1>
+
+    <h3>
+        Welcome,
+        <span th:text="${userName}"></span>
+    </h3>
+
+    <hr>
+
+    <table>
+        <tr>
+            <th>Attendance ID</th>
+            <th>Attendance Date</th>
+            <th>Status</th>
+            <th>HR Approval</th>
+            <th>Remarks</th>
+        </tr>
+
+        <tr th:each="attendance : ${attendanceList}">
+            <td th:text="${attendance.attendanceId}"></td>
+            <td th:text="${attendance.attendanceDate}"></td>
+            <td th:text="${attendance.status}"></td>
+            <td th:text="${attendance.remarks}"></td>
+            <td th:text="${attendance.hrApproval}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(attendanceList)}">
+            <td colspan="4" class="no-data">
+                No attendance records found.
+            </td>
+        </tr>
+    </table>
+
+    <a class="btn" href="/employee/dashboard">Back to Dashboard</a>
+    <a class="btn logout" href="/auth/logout">Logout</a>
+
+</div>
+
+</body>
+</html>

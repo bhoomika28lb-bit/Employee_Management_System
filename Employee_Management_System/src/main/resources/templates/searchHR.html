@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search HR</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #172554; }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Search HR Result</h1>
+
+    <div class="result" th:if="${hr != null}">
+
+        <p>ID:
+            <span th:text="${hr.hrId}"></span>
+        </p>
+
+        <p>Name:
+            <span th:text="${hr.fullName}"></span>
+        </p>
+
+        <p>Email:
+            <span th:text="${hr.email}"></span>
+        </p>
+
+        <p>Status:
+            <span th:text="${hr.active ? 'ACTIVE' : 'INACTIVE'}"></span>
+        </p>
+
+    </div>
+
+    <p th:if="${hr == null}">No HR found.</p>
+
+    <a href="/hrs/view">Back to HR List</a>
+
+</div>
+
+</body>
+</html>

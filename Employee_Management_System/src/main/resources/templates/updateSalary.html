@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Salary</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 17px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .employee-name {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Update Employee Salary</h1>
+
+    <form action="/salary/update" method="post">
+
+        <input type="hidden" name="salaryId"
+               th:value="${salary.salaryId}">
+
+        <div class="employee-name">
+            <strong>Employee:</strong>
+            <span th:text="${salary.employee.name}"></span>
+        </div>
+
+        <label>Basic Salary:</label>
+        <input type="number" step="0.01"
+               name="basicSalary"
+               th:value="${salary.basicSalary}" required>
+
+        <label>HRA:</label>
+        <input type="number" step="0.01"
+               name="hra"
+               th:value="${salary.hra}" required>
+
+        <label>Allowances:</label>
+        <input type="number" step="0.01"
+               name="allowances"
+               th:value="${salary.allowances}" required>
+
+        <label>Deductions:</label>
+        <input type="number" step="0.01"
+               name="deductions"
+               th:value="${salary.deductions}" required>
+
+        <label>Payment Date:</label>
+        <input type="date" name="paymentDate"
+               th:value="${salary.paymentDate}" required>
+
+        <label>Month:</label>
+        <input type="number" name="month"
+               min="1" max="12"
+               th:value="${salary.month}" required>
+
+        <label>Year:</label>
+        <input type="number" name="year"
+               th:value="${salary.year}" required>
+
+        <button type="submit">Update Salary</button>
+
+    </form>
+
+    <a href="/salary/view">Back to Salary List</a>
+
+</div>
+</body>
+</html>

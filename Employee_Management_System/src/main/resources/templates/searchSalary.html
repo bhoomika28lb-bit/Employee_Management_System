@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Salary</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #172554; }
+
+        input {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        tr:nth-child(even) { background: #f8fafc; }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Search Employee Salary</h1>
+
+    <form action="/salary/search" method="get">
+        <label>Employee ID:</label>
+        <input type="number" name="employeeId" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${searched}">
+
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Salary ID</th>
+                    <th>Employee Name</th>
+                    <th>Basic Salary</th>
+                    <th>HRA</th>
+                    <th>Allowances</th>
+                    <th>Deductions</th>
+                    <th>Net Salary</th>
+                    <th>Payment Date</th>
+                </tr>
+
+                <tr th:each="s : ${salaries}">
+                    <td th:text="${s.salaryId}"></td>
+                    <td th:text="${s.employee.name}"></td>
+                    <td th:text="${s.basicSalary}"></td>
+                    <td th:text="${s.hra}"></td>
+                    <td th:text="${s.allowances}"></td>
+                    <td th:text="${s.deductions}"></td>
+                    <td th:text="${s.netSalary}"></td>
+                    <td th:text="${s.paymentDate}"></td>
+                </tr>
+            </table>
+        </div>
+
+        <p th:if="${#lists.isEmpty(salaries)}">
+            No salary records found.
+        </p>
+
+    </div>
+
+    <a href="/">Back to Home</a>
+
+</div>
+</body>
+</html>

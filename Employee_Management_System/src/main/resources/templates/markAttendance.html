@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px 15px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Mark Employee Attendance</h1>
+
+    <form action="/attendance/save" method="post">
+
+        <label>Select Employee:</label>
+        <select name="employeeId" required>
+            <option value="">Select Employee</option>
+            <option th:each="emp : ${employees}"
+                    th:value="${emp.employeeId}"
+                    th:text="${emp.name}">
+            </option>
+        </select>
+
+        <label>Attendance Date:</label>
+        <input type="date"
+               name="attendanceDate"
+               th:value="${today}"
+               required>
+
+        <label>Attendance Status:</label>
+        <select name="status" required>
+            <option value="">Select Status</option>
+            <option value="PRESENT">Present</option>
+            <option value="ABSENT">Absent</option>
+            <option value="LEAVE">Leave</option>
+        </select>
+
+        <label>Remarks:</label>
+        <textarea name="remarks" placeholder="Enter remarks"></textarea>
+
+        <button type="submit">Save Attendance</button>
+
+    </form>
+
+    <a class="back" href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>
