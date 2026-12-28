@@ -12,7 +12,7 @@ The application provides separate login access for Admin, HR, and Employees. Eac
 - **Frontend:** HTML, CSS, Thymeleaf
 - **Database:** MySQL
 - **ORM:** Spring Data JPA, Hibernate
-- **Security:** Spring Security Password Encoder (BCrypt)
+- **Security:** BCrypt Password Encoder
 - **Build Tool:** Maven
 - **IDE:** Spring Tool Suite (STS)
 - **API Testing:** Postman (if applicable)
@@ -20,6 +20,7 @@ The application provides separate login access for Admin, HR, and Employees. Eac
 ## Main Features
 
 ### 1. Admin Module
+
 - Admin Login
 - Admin Dashboard
 - Manage overall system activities
@@ -27,6 +28,7 @@ The application provides separate login access for Admin, HR, and Employees. Eac
 - Manage administrative access
 
 ### 2. HR Module
+
 - HR Login and Dashboard
 - Add, view, update, and manage employees
 - Manage departments
@@ -38,6 +40,7 @@ The application provides separate login access for Admin, HR, and Employees. Eac
 - Manage HR and Admin records
 
 ### 3. Employee Module
+
 - Employee Login
 - Employee Dashboard
 - View personal profile
@@ -47,17 +50,40 @@ The application provides separate login access for Admin, HR, and Employees. Eac
 - Download salary slip in PDF format
 - Apply for leave
 
-##  Project Setup
+## Application Screenshots
+
+### Home Page
+![Home Page](screenshots/homepage.png)
+
+### Admin Login
+![Admin Login](screenshots/adminLogin.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/adminDashbord.png)
+
+### HR Login
+![HR Login](screenshots/hrLogin.png)
+
+### HR Dashboard
+![HR Dashboard](screenshots/hrDashbord.png)
+
+### Employee Login
+![Employee Login](screenshots/employeeLogin.png)
+
+### Employee Dashboard
+![Employee Dashboard](screenshots/employeeDashbord.png)
+
+## Project Setup
 
 Follow these steps to run the project locally.
 
-**Step 1: Clone the repository**
+**Step 1: Clone the Repository**
 
 ```bash
 git clone https://github.com/bhoomika281b-bit/Employee_Management_System.git
 ```
 
-**Step 2: Open the project**
+**Step 2: Open the Project**
 
 - Open Spring Tool Suite (STS).
 - Select File → Import → Existing Maven Projects.
@@ -101,7 +127,7 @@ Set the `DB_PASSWORD` environment variable to your own MySQL password.
 http://localhost:8080
 ```
 
-##  Project Structure
+## Project Structure
 
 ```text
 Employee_Management_System
@@ -122,7 +148,7 @@ Employee_Management_System
 └── README.md
 ```
 
-##  User Roles
+## User Roles
 
 | Role | Access |
 |---|---|
@@ -130,17 +156,16 @@ Employee_Management_System
 | HR | Employee, department, attendance, leave and salary management |
 | Employee | Personal profile, attendance, leave and salary details |
 
-##  Project Objective
+## Project Objective
 
 The main objective of this project is to reduce manual HR activities, improve employee data management, and provide a centralized platform for managing organizational information.
 
-##  Developed By
+## Developed By
 
 **Bhoomika**
 
-GitHub: [https://github.com/bhoomika281b-bit](https://github.com/bhoomika28lb-bit/Employee_Management_System.git)
-
+GitHub: [Employee Management System](https://github.com/bhoomika281b-bit/Employee_Management_System)
 
 ---
 
-If you find this project useful, feel free to explore the repository!!
+If you find this project useful, feel free to explore the repository!
