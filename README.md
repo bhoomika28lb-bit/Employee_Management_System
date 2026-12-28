@@ -52,26 +52,26 @@ The application provides separate login access for Admin, HR, and Employees. Eac
 
 ## Application Screenshots
 
-### Home Page
-![Home Page](./screenshots/homepage.png)
+### 1. Home Page
+![Home Page](homepage.png)
 
-### Admin Login
-![Admin Login](./screenshots/adminLogin.png)
+### 2. Admin Login
+![Admin Login](adminLogin.png)
 
-### Admin Dashboard
-![Admin Dashboard](./screenshots/adminDashbord.png)
+### 3. Admin Dashboard
+![Admin Dashboard](adminDashbord.png)
 
-### HR Login
-![HR Login](./screenshots/hrLogin.png)
+### 4. HR Login
+![HR Login](hrLogin.png)
 
-### HR Dashboard
-![HR Dashboard](./screenshots/hrDashbord.png)
+### 5. HR Dashboard
+![HR Dashboard](hrDashbord.png)
 
-### Employee Login
-![Employee Login](./screenshots/employeeLogin.png)
+### 6. Employee Login
+![Employee Login](employeeLogin.png)
 
-### Employee Dashboard
-![Employee Dashboard](./screenshots/employeeDashbord.png)
+### 7. Employee Dashboard
+![Employee Dashboard](employeeDashbord.png)
 
 ## Project Setup
 
@@ -132,14 +132,13 @@ http://localhost:8080
 ```text
 Employee_Management_System/
 ├── README.md
-└── screenshots/
-    ├── homepage.png
-    ├── adminLogin.png
-    ├── adminDashbord.png
-    ├── hrLogin.png
-    ├── hrDashbord.png
-    ├── employeeLogin.png
-    └── employeeDashbord.png
+├── homepage.png
+├── adminLogin.png
+├── adminDashbord.png
+├── hrLogin.png
+├── hrDashbord.png
+├── employeeLogin.png
+└── employeeDashbord.png
 ```
 
 ## User Roles
