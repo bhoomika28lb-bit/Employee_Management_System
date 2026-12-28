@@ -138,7 +138,8 @@ The main objective of this project is to reduce manual HR activities, improve em
 
 **Bhoomika**
 
-GitHub: https://github.com/bhoomika281b-bit
+GitHub: [https://github.com/bhoomika281b-bit](https://github.com/bhoomika28lb-bit/Employee_Management_System.git)
+
 
 ---
 
