@@ -130,22 +130,16 @@ http://localhost:8080
 ## Project Structure
 
 ```text
-Employee_Management_System
-│
-├── src/main/java/com/sb
-│   ├── controller
-│   ├── entity
-│   ├── repo
-│   ├── service
-│   ├── serviceImpl
-│   └── config
-│
-├── src/main/resources
-│   ├── templates
-│   └── application.properties
-│
-├── pom.xml
-└── README.md
+Employee_Management_System/
+├── README.md
+└── screenshots/
+    ├── homepage.png
+    ├── adminLogin.png
+    ├── adminDashbord.png
+    ├── hrLogin.png
+    ├── hrDashbord.png
+    ├── employeeLogin.png
+    └── employeeDashbord.png
 ```
 
 ## User Roles
