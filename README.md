@@ -53,25 +53,25 @@ The application provides separate login access for Admin, HR, and Employees. Eac
 ## Application Screenshots
 
 ### Home Page
-![Home Page](screenshots/homepage.png)
+![Home Page](./screenshots/homepage.png)
 
 ### Admin Login
-![Admin Login](screenshots/adminLogin.png)
+![Admin Login](./screenshots/adminLogin.png)
 
 ### Admin Dashboard
-![Admin Dashboard](screenshots/adminDashbord.png)
+![Admin Dashboard](./screenshots/adminDashbord.png)
 
 ### HR Login
-![HR Login](screenshots/hrLogin.png)
+![HR Login](./screenshots/hrLogin.png)
 
 ### HR Dashboard
-![HR Dashboard](screenshots/hrDashbord.png)
+![HR Dashboard](./screenshots/hrDashbord.png)
 
 ### Employee Login
-![Employee Login](screenshots/employeeLogin.png)
+![Employee Login](./screenshots/employeeLogin.png)
 
 ### Employee Dashboard
-![Employee Dashboard](screenshots/employeeDashbord.png)
+![Employee Dashboard](./screenshots/employeeDashbord.png)
 
 ## Project Setup
 
